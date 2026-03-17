@@ -6,7 +6,7 @@ A side-by-side demonstration of two server-rendering strategies in the **Next.js
 
 <!-- Replace the line below with your actual screenshot once ready -->
 
-![App screenshot](docs/screenshot.png)
+![Streaming vs Blocking Demo](/docs/image.png)
 
 ---
 
