@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-background: hsl(10 14% 8%);
+  --color-foreground: hsl(210 40% 98%);
+  --color-card: hsl(10 14% 12%);
+  --color-card-foreground: hsl(210 40% 98%);
+  --color-primary: hsl(200 100% 50%);
+  --color-primary-foreground: hsl(10 14% 8%);
+  --color-secondary: hsl(280 85% 45%);
+  --color-secondary-foreground: hsl(210 40% 98%);
+  --color-muted: hsl(10 14% 25%);
+  --color-muted-foreground: hsl(210 10% 60%);
+  --color-accent: hsl(180 100% 50%);
+  --color-accent-foreground: hsl(10 14% 8%);
+  --color-border: hsl(10 14% 20%);
+  --color-background-secondary: hsl(10 14% 12%);
+  --radius: 0.5rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --animate-fade-in: fade-in 0.5s ease-out;
+  --animate-pulse-subtle: pulse-subtle 2s ease-in-out infinite;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  @font-face {
+    font-family: 'Geist';
+    src: url('https://cdn.jsdelivr.net/npm/geist-ui@2/dist/fonts/geist-regular.woff2') format('woff2');
+    font-weight: 400;
+  }
+
+  @font-face {
+    font-family: 'Geist';
+    src: url('https://cdn.jsdelivr.net/npm/geist-ui@2/dist/fonts/geist-bold.woff2') format('woff2');
+    font-weight: 700;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@layer components {
+  .fade-in {
+    animation: fade-in 0.5s ease-out;
+  }
+
+  .pulse-subtle {
+    animation: pulse-subtle 2s ease-in-out infinite;
+  }
+
+  .gradient-shimmer {
+    background: linear-gradient(90deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.1) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  .glow-effect {
+    box-shadow: 0 0 20px rgba(0, 200, 255, 0.2);
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:border-accent/50;
+  }
+
+  .button-base {
+    @apply font-medium rounded-lg transition-all duration-200 hover:scale-105 active:scale-95;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-slide-in {
+    animation: slide-in 0.5s ease-out;
+  }
+}
